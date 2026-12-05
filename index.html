@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<script id="ghMove">if(location.hostname==='tom3games.github.io'){location.replace('https://tom3games.com/play/dust-trail/'+location.search+location.hash)}</script>
+<link rel="canonical" href="https://tom3games.com/play/dust-trail/">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ダストトレイル｜砂まみれの山道を飛ばすオフロードバイクのゲーム</title>
+<meta name="description" content="日没までの一走り。砂ぼこりの山道をオフロードバイクで走り回って、ジャンプ台で飛ぶ。転んでもやり直しもなし。無料・ダウンロードなしでスマホから遊べる3Dバイクゲーム。">
+<meta property="og:title" content="ダストトレイル">
+<meta property="og:description" content="砂ぼこりの山道をオフロードバイクで走り回って、飛ぶ。日没までの一走り。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tom3games.com/play/dust-trail/">
+<meta property="og:image" content="https://tom3games.com/play/dust-trail/og.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tom3games.com/play/dust-trail/og.png?v=1">
+<style>
+:root{--sand:#f1d29c;--rust:#c4502a;--deep:#2a1710;--gold:#ffd479;--dusk:#3a2740}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#d9a26a;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button,canvas{touch-action:manipulation}
+#app{position:fixed;inset:0;overflow:hidden}
+#cv,#fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fx{pointer-events:none;z-index:2}
+#vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#0000 55%,#3a1a0a55 100%)}
+.screen{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 22px calc(max(18px,env(safe-area-inset-bottom)) + var(--inapp-bot,0px));text-align:center}
+.dim{background:linear-gradient(#2a171055,#0000 30%,#0000 50%,#2a1710d0)}
+h1{margin:0;font-weight:900;font-style:italic;line-height:.98;letter-spacing:.02em;font-size:clamp(50px,17vw,82px);color:#fff4d8;text-shadow:0 3px 0 #a8401f,0 6px 0 #5a200d,0 14px 26px #2a1710aa;transform:skewX(-6deg)}
+h1 small{display:block;font-size:.2em;font-style:normal;letter-spacing:.3em;margin-bottom:.5em;color:#ffd479;text-shadow:0 2px 6px #2a1710}
+.lead{margin:14px auto 0;font-size:15px;line-height:1.7;color:#fff4d8;text-shadow:0 1px 8px #2a1710}
+.title-top{margin-top:5svh}
+.bottom{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.go{appearance:none;border:0;font:inherit;font-weight:900;font-size:24px;letter-spacing:.14em;color:#fff;min-width:min(78vw,310px);padding:16px 28px 18px;border-radius:14px;background:linear-gradient(#ff9a48,#d4501f);box-shadow:0 6px 0 #7e2a10,0 12px 20px #0006,inset 0 2px 0 #ffd0a0;text-shadow:0 2px 0 #8a2a10;transform:skewX(-6deg)}
+.go:active{transform:skewX(-6deg) translateY(4px);box-shadow:0 2px 0 #7e2a10,0 4px 10px #0006,inset 0 2px 0 #ffd0a0}
+.go.sub{min-width:0;font-size:15px;padding:10px 22px 12px;background:linear-gradient(#6a4a3a,#3e2a22);box-shadow:0 4px 0 #1c110c;text-shadow:none}
+.rrow{display:flex;gap:10px;align-items:center;justify-content:center;width:100%}
+.qbtn{appearance:none;border:0;width:56px;height:56px;border-radius:50%;background:#2a1710cc;color:#fff4d8;font:900 26px/1 sans-serif;flex:none}
+.xbtn{appearance:none;border:0;width:58px;height:58px;border-radius:12px;background:#111;display:flex;align-items:center;justify-content:center;flex:none}
+.xbtn svg{width:24px;height:24px}
+.topbtn{position:fixed;z-index:8;top:max(12px,env(safe-area-inset-top));right:12px;display:flex;gap:8px}
+.topbtn button{appearance:none;border:0;width:44px;height:36px;border-radius:8px;background:#2a171099;color:#fff4d8;font:700 13px/1 sans-serif;padding:0}
+.topbtn svg{width:20px;height:20px;display:block;margin:auto}
+/* HUD */
+#hud{position:fixed;inset:0;z-index:4;pointer-events:none}
+#slots{position:absolute;left:12px;top:max(12px,env(safe-area-inset-top));display:flex;gap:4px;padding:5px 7px;border-radius:10px;background:#2a171088}
+#slots i{display:block;width:21px;height:21px;color:#fff4d855}
+#slots i.on{color:#ffd479;filter:drop-shadow(0 0 4px #ffb84a)}
+#slots i.pop{animation:pop .7s ease-out}
+@keyframes pop{0%{transform:scale(2.2)}100%{transform:scale(1)}}
+#slots svg,.ic svg{width:100%;height:100%;display:block}
+#sunbar{position:absolute;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 4px);width:min(30vw,130px);height:6px;margin-left:calc(min(30vw,130px) / -2 + 10px);border-radius:3px;background:#fff4d844}
+#sunbar b{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ffd479;box-shadow:0 0 12px 4px #ff9a3c}
+#air{position:absolute;left:0;right:0;top:calc(max(12px,env(safe-area-inset-top)) + 46px);text-align:center;font-weight:900;font-style:italic;font-size:54px;line-height:1;color:#fff4d8;text-shadow:0 3px 0 #a8401f,0 0 18px #2a1710aa;opacity:0;transition:opacity .25s}
+#air.on{opacity:1}
+#air small{font-size:.4em;margin-left:.1em}
+#pad button{position:fixed;z-index:5;pointer-events:auto;appearance:none;border:0;padding:0;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffffff55,#2a171099 70%);box-shadow:0 5px 0 #1c110c99,inset 0 0 0 3px #fff4d855;touch-action:none;color:#fff4d8}
+#pad button svg{display:block;width:46%;height:46%;margin:27% auto}
+#pad button.on{background:radial-gradient(circle at 40% 30%,#ffe9a0,#ff8a3d 70%);box-shadow:0 0 22px 4px #ff9a3caa,inset 0 0 0 3px #fff;color:#4a1a08}
+#pad button:active{transform:translateY(3px)}
+#bL,#bR{width:82px;height:82px;bottom:calc(max(22px,env(safe-area-inset-bottom)) + var(--inapp-bot,0px))}
+#bL{left:14px}#bR{left:106px}
+#bJ{width:92px;height:92px;right:14px;bottom:calc(max(22px,env(safe-area-inset-bottom)) + var(--inapp-bot,0px))}
+#bB{width:70px;height:70px;right:20px;bottom:calc(max(22px,env(safe-area-inset-bottom)) + var(--inapp-bot,0px) + 106px)}
+#tank{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);transform:rotate(-90deg);pointer-events:none}
+#tank circle{fill:none;stroke-width:5;stroke-linecap:round}
+#tank .bg{stroke:#fff4d833}
+#tank .fg{stroke:#7ec8ff;stroke-dasharray:226;stroke-dashoffset:0}
+#load{position:fixed;inset:0;z-index:20;background:linear-gradient(#f0b878,#c4703a 60%,#7a3a22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff4d8;font-weight:900;letter-spacing:.2em}
+#load svg{width:120px;height:70px;animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+#load i{display:block;width:150px;height:8px;border-radius:4px;background:#2a171044;overflow:hidden}
+#load i b{display:block;height:100%;width:0;background:#ffd479;transition:width .2s}
+/* 結果 */
+#result{background:linear-gradient(#2a1710aa,#2a1710e6)}
+.rtitle{margin:0;font-size:15px;letter-spacing:.3em;color:#ffd479}
+.rrank{display:inline-block;margin-top:8px;font-size:22px;font-weight:900;font-style:italic;letter-spacing:.06em;padding:6px 20px 8px;color:#4a1a08;background:linear-gradient(#ffe39a,#ffb848);transform:skewX(-6deg);box-shadow:0 4px 0 #8a4a10}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px auto 0;width:min(92vw,380px)}
+.stat{background:#fff4d814;border-radius:10px;padding:10px 4px 9px}
+.stat b{display:block;font-size:26px;font-weight:900;font-style:italic;line-height:1.1}
+.stat b small{font-size:.5em;margin-left:2px}
+.stat span{display:block;margin-top:3px;font-size:11px;letter-spacing:.08em;color:#ffd479}
+.coll{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:12px auto 0;width:min(92vw,380px)}
+.coll i{display:block;aspect-ratio:1;padding:5px;border-radius:8px;background:#fff4d810;color:#fff4d833}
+.coll i.on{color:#ffd479;background:#fff4d81c}
+.coll i.new{color:#fff;background:#d4501f;animation:pop .7s ease-out}
+.cnote{margin:6px 0 0;font-size:12px;color:#ffd479;letter-spacing:.06em;min-height:1.2em}
+.howov{position:fixed;inset:0;z-index:20;background:#2a1710d0;display:flex;align-items:center;justify-content:center;padding:20px}
+.howbox{background:#3a2218;border-radius:14px;padding:18px 16px 16px;max-width:360px;width:100%;text-align:center;box-shadow:0 8px 24px #000a}
+.howbox h2{margin:0 0 12px;color:#ffd479;font-size:18px;letter-spacing:.2em}
+.legend{display:grid;grid-template-columns:44px 1fr;gap:10px 12px;align-items:center;text-align:left;font-size:14px;line-height:1.5;margin-bottom:14px}
+.legend .ic{width:44px;height:44px;border-radius:50%;background:#fff4d81f;padding:10px;color:#fff4d8}
+.credit{font-size:10px;color:#fff4d8aa;margin:0 0 12px;line-height:1.5}
+#boot-err{position:fixed;inset:auto 8px 8px 8px;z-index:99;background:#fff;color:#b00;font:12px/1.4 monospace;white-space:pre-wrap;padding:10px;border-radius:8px}
+@media (max-height:700px){h1{font-size:clamp(42px,14vw,64px)}.stat b{font-size:22px}.lead{font-size:13px;margin-top:8px}.rrank{font-size:18px}}
+</style>
+</head><body>
+<main id="app">
+<canvas id="cv"></canvas><canvas id="fx"></canvas><div id="vig"></div>
+<div id="hud" hidden>
+ <div id="slots"></div>
+ <div id="sunbar"><b id="sun" style="left:0"></b></div>
+ <div id="air"><span id="airn">0</span><small>m</small></div>
+</div>
+<div id="pad" hidden>
+ <button id="bL" aria-label="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button>
+ <button id="bR" aria-label="right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button>
+ <button id="bB" aria-label="boost"><svg id="tank" viewBox="0 0 76 76" style="position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);margin:0"><circle class="bg" cx="38" cy="38" r="36"/><circle class="fg" id="tankfg" cx="38" cy="38" r="36" style="stroke-dasharray:226"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2c1 4 5 6 5 11a6 6 0 0 1-12 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 3-10z"/></svg></button>
+ <button id="bJ" aria-label="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 7-7 7 7M5 20l7-7 7 7"/></svg></button>
+</div>
+<div class="topbtn" id="topbtn"><button id="lang" aria-label="language">EN</button><button id="mute" aria-label="sound"><svg viewBox="0 0 24 24" fill="none" stroke="#fff4d8" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff4d8"/><path id="mutewave" d="M16 8c2 2 2 6 0 8M19 5c4 4 4 10 0 14"/></svg></button></div>
+<section id="title" class="screen dim" hidden>
+ <div class="title-top"><h1><small data-t="sub">砂まみれの山道を日没まで</small><span data-t="name">ダスト<br>トレイル</span></h1>
+ <p class="lead" data-t="lead">走り回って、飛ぶだけ。転んでもやり直しなし</p></div>
+ <div class="bottom"><div class="rrow"><button class="go" id="start" data-t="start">走り出す</button><button class="qbtn" id="howBtn" aria-label="?">?</button></div></div>
+</section>
+<div id="how" class="howov" hidden><div class="howbox"><h2 data-t="howT">遊び方</h2><div class="legend">
+ <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4 5 12l8 8M19 4l-8 8 8 8"/></svg></span><span data-t="h1">左右で曲がる。アクセルは勝手に入っている</span>
+ <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 7-7 7 7M5 20l7-7 7 7"/></svg></span><span data-t="h2">タップで跳ねる。ジャンプ台の手前で押すと高く飛ぶ</span>
+ <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2c1 4 5 6 5 11a6 6 0 0 1-12 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 3-10z"/></svg></span><span data-t="h3">炎のボタンでダッシュ。もう一度押すと止まる</span>
+ <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 21V11a9 9 0 0 1 18 0v10M8 21v-7a4 4 0 0 1 8 0v7"/></svg></span><span data-t="h4">山の中の変わった場所に近づくと、見つけた印がつく</span>
+ </div><p class="credit" data-t="credit">3D: Quaternius・Poly Haven（CC0）。音: CC0 ほか。</p><button class="go sub" id="howClose" data-t="ok">わかった</button></div></div>
+<section id="result" class="screen" hidden>
+ <div class="title-top" style="margin-top:3svh"><p class="rtitle" data-t="rt">日が暮れた</p><div class="rrank" id="rrank">-</div>
+  <div class="stats"><div class="stat"><b id="sDist">0</b><span data-t="sd">走った距離</span></div><div class="stat"><b id="sJump">0</b><span data-t="sj">最長ジャンプ</span></div><div class="stat"><b id="sAir">0</b><span data-t="sa">空にいた時間</span></div></div>
+  <div class="coll" id="coll"></div><p class="cnote" id="cnote"></p></div>
+ <div class="bottom"><div class="rrow"><button class="go" id="bAgain" data-t="retry">もう一回</button><button class="xbtn" id="share" aria-label="X"><svg viewBox="0 0 24 24"><path fill="#fff" d="M18.2 2.5h3.4l-7.4 8.4 8.7 11.6h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.5h7l4.8 6.4zm-1.2 18h1.9L7 4.4H5z"/></svg></button></div></div>
+</section>
+<div id="load"><svg viewBox="0 0 120 70" fill="none" stroke="#fff4d8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="50" r="14"/><circle cx="96" cy="50" r="14"/><path d="M24 50 46 26h24l26 24M46 26l-6-10h-9M70 26l8-10h12"/></svg><span data-t="loading">砂の山道へ</span><i><b id="loadbar"></b></i></div>
+</main>
+<script>
+(function(){var errs=[];window.addEventListener('error',function(e){errs.push((e.message||'error')+' @'+(e.filename||'')+':'+(e.lineno||''))});window.addEventListener('unhandledrejection',function(e){errs.push('reject: '+(e.reason&&e.reason.message||e.reason))});
+setTimeout(function(){var l=document.getElementById('load');if(l&&window.__dtUp)l.hidden=true},12000);
+setTimeout(function(){if(window.__dtReady)return;var d=document.createElement('div');d.id='boot-err';d.textContent='起動できませんでした\n'+(errs.join('\n')||'(no error)')+'\n'+navigator.userAgent;document.body.appendChild(d)},14000)})();
+</script>
+<script src="js/sfx.js?v=1"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="js/game.js?v=1"></script>
+<script src="support.js?v=1" data-ja="ガソリン" data-en="some gas" data-ko="기름"></script>
+</body></html>

@@ -1,0 +1,14 @@
+# クレジット
+- assets/models/Rider.glb: Quaternius「Ultimate Modular Men」Swat（アニメを外した）/ CC0 / https://quaternius.com
+- assets/tex/rocky_terrain_02・dirt・rock_boulder_dry・aerial_rocks_02: Poly Haven / CC0 / https://polyhaven.com/textures
+- snd/engine.wav・engine_hi.wav: racing car engine sound loops / domasx2 / CC0
+- snd/wind.mp3: Wind / IgnasD / CC0
+- snd/land1〜3.mp3・pebbles.mp3: 75 CC0 breaking / falling / hit sfx, 100 CC0 SFX #2 / rubberduck / CC0
+- snd/gravel1〜3.mp3: 100 CC0 SFX #2 / rubberduck / CC0
+- snd/spring.mp3: 100 CC0 SFX / rubberduck / CC0
+- snd/swish.mp3: Swishes Sound Pack / artisticdude / CC0
+- snd/whoosh.mp3: Air whoosh / pyranostudios / CC0
+- snd/grunt1.mp3: Little Grunts / crueltyinc / CC0
+- snd/save.mp3: Bell dings/chimes / PWL / CC0
+- snd/nitro.mp3: File:WWS Bloweroftheforge.ogg / Work With Sounds / La Fonderie / CC BY 4.0 / https://commons.wikimedia.org/wiki/File:WWS_Bloweroftheforge.ogg
+- three.js: MIT
