@@ -8,14 +8,14 @@ const OWNER = (() => { try { return execSync('gh api user -q .login', { encoding
 const URL0 = 'https://tom3games.com/play/dust-trail/'
 const out = []
 for (const [name, bt, opts] of [['chromium', chromium, {}], ['webkit', webkit, { isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {
-  const b = await bt.launch(bt === chromium ? MUTE_LAUNCH : {}), ctx = await b.newContext({ locale: 'ja-JP', viewport: { width: 390, height: 844 }, ...opts })
+  const b = await bt.launch(bt === chromium ? { ...MUTE_LAUNCH, args: [...MUTE_LAUNCH.args, '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } : {}), ctx = await b.newContext({ locale: 'ja-JP', viewport: { width: 390, height: 844 }, ...opts })
   await muteContext(ctx)
   const p = await ctx.newPage()
   const errs = []
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()) })
   p.on('requestfailed', r => errs.push('fail ' + r.url()))
   await p.goto(URL0 + '?t=' + Date.now(), { waitUntil: 'networkidle' })
-  await p.waitForFunction(() => window.dtReady, null, { timeout: 15000 })
+  await p.waitForFunction(() => window.__dtReady, null, { timeout: 60000 })
   await p.click('#start'); await p.evaluate(() => { const J = window.__dt; J.dbg.paused = true; J.bot.on = true; J.step(120 * 30); J.endNow(); J.step(120 * 3) }); await p.waitForTimeout(500)
   if (!(await p.evaluate(() => !document.getElementById('result').hidden))) errs.push('result not shown')
   await p.screenshot({ path: `shots/live-${name}.png` })

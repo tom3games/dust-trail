@@ -15,3 +15,6 @@
 - 読んだ: tmk_hub knowledge-games-3d.md(車の惰性・粒の帯・Snd を window に・初期状態から)
 - v1 動く: 地形・バイク・ほこり・日没・めじるし8・図鑑・結果・X共有。verify 38/38。bot の曲がる向きの符号を直した（検査で発見）
 - iOS sim(iPhone17Pro iOS18.7 UA): 通し OK 60fps pr1.6 エラー0、シミュレーター閉じた。og.png 作成。次: 公開・横丁登録
+- 2026-12-05 公開: https://tom3games.com/play/dust-trail/ 。横丁に登録(games/alts/en/en-pages-c/verify READY/portal-content ja)。verify-game NG0・fit-check NG0・結果広告 why=ok(360x640/390x700/390x844)。portal の変更は未コミット(陶芸担当と同じファイルのため)
+- 未対応: 韓国語・X用動画(正方形1080)・BGM・タッチ以外の実機確認
+- ai_tells WARN3(ベタ影・線アイコン・記号)は図鑑アイコンとボタンで必要な物のみ
