@@ -38,7 +38,7 @@ const L = {
   ja: {
     sub: '砂まみれの山道を日没まで', name: 'ダスト<br>トレイル', lead: '走り回って、飛ぶだけ。転んでもやり直しなし', start: '走り出す', howT: '遊び方', ok: 'わかった',
     h1: '左右で曲がる。アクセルは勝手に入っている', h2: 'タップで跳ねる。ジャンプ台の手前で押すと高く飛ぶ', h3: '炎のボタンでダッシュ。もう一度押すと止まる', h4: '山の中の変わった場所に近づくと、見つけた印がつく',
-    credit: '3D: Quaternius・Poly Haven（CC0）。音: CC0 ほか。', rt: '日が暮れた', sd: '走った距離', sj: '最長ジャンプ', sa: '空にいた時間', retry: 'もう一回', loading: '砂の山道へ',
+    credit: '3D: Quaternius・Poly Haven（CC0）。音: CC0 ほか、ダッシュの音は Work With Sounds / La Fonderie（CC BY 4.0）。', rt: '日が暮れた', sd: '走った距離', sj: '最長ジャンプ', sa: '空にいた時間', retry: 'もう一回', loading: '砂の山道へ',
     ranks: ['砂ひとつぶ', '靴の中に砂', '髪まで砂まみれ', '全身砂まみれ', '砂ぼこりの化身'],
     places: ['岩のアーチ', '風車', '巨大サボテン', '廃トラック', '岩の塔', '給水塔', '野営の火', '巨大な骨'],
     newp: n => '見つけた: ' + n, share: (j, a, d, r) => `砂まみれの山道を日没まで走って、最長${j}mのジャンプ。空に${a}秒・${d}km走った（${r}）`, kmU: 'km', secU: '秒',
@@ -46,7 +46,7 @@ const L = {
   en: {
     sub: 'A dusty trail until sundown', name: 'DUST<br>TRAIL', lead: 'Just ride around and fly. No crashes, no restarts.', start: 'RIDE', howT: 'How to play', ok: 'OK',
     h1: 'Left / right to steer. The throttle is already on.', h2: 'Tap to hop. Tap just before a ramp to fly higher.', h3: 'Flame button: boost. Tap again to stop.', h4: 'Ride close to odd places in the hills to mark them found.',
-    credit: '3D: Quaternius, Poly Haven (CC0). Sounds: CC0 and others.', rt: 'SUNDOWN', sd: 'Distance', sj: 'Longest jump', sa: 'Time airborne', retry: 'AGAIN', loading: 'To the dusty trail',
+    credit: '3D: Quaternius, Poly Haven (CC0). Sounds: CC0 and others; boost sound by Work With Sounds / La Fonderie (CC BY 4.0).', rt: 'SUNDOWN', sd: 'Distance', sj: 'Longest jump', sa: 'Time airborne', retry: 'AGAIN', loading: 'To the dusty trail',
     ranks: ['One grain of sand', 'Sand in the shoes', 'Sand in the hair', 'Covered in sand', 'Spirit of the dust'],
     places: ['Rock arch', 'Windmill', 'Giant cactus', 'Old truck', 'Rock tower', 'Water tower', 'Campfire', 'Giant ribs'],
     newp: n => 'Found: ' + n, share: (j, a, d, r) => `I rode a dusty trail until sundown: longest jump ${j} m, ${a} s in the air, ${d} km (${r})`, kmU: 'km', secU: 's',

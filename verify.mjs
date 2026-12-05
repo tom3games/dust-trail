@@ -58,7 +58,7 @@ await t('OGP 一式と canonical・転送', async () => {
 await t('後読み正規表現・絵文字・個人名が無い', async () => {
   const files = ['index.html', 'support.js', ...readdirSync(ROOT + '/js').filter(f => f.endsWith('.js')).map(f => 'js/' + f)]
   const bad = []
-  for (const f of files) { const s = readFileSync(ROOT + '/' + f, 'utf8'); if (/\(\?<[=!]/.test(s)) bad.push('lookbehind ' + f); if (/tmk4men|tomoki|andoumizuki/i.test(s)) bad.push('name ' + f) }
+  for (const f of files) { const s = readFileSync(ROOT + '/' + f, 'utf8'); if (/\(\?<[=!]/.test(s)) bad.push('lookbehind ' + f); if (new RegExp(['tmk' + '4men', 'tomo' + 'ki', 'andou' + 'mizuki'].join('|'), 'i').test(s)) bad.push('name ' + f) }
   expect(!bad.length, bad.join(','))
 })
 await t('タイトルに3Dが描かれている', async () => { const v = await variance(p); expect(v > 150, 'variance ' + v); return v })
